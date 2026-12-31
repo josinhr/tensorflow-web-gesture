@@ -25,7 +25,7 @@ import { mapMediaDeviceError } from '../../shared/utils';
         id="videoElement"
         autoplay
         playsinline
-        muted
+        [muted]="true"
         [attr.width]="width"
         [attr.height]="height"
       ></video>

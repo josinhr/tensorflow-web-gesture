@@ -113,13 +113,14 @@ If your application still uses `NgModule`, you can import `TensorflowWebGestureM
 ## Privacy & Self-Hosting
 
 - **Video never leaves the browser:** All landmark inference runs locally via WebAssembly + WebGL (automatically falling back to CPU when hardware WebGL is unavailable). No images, frames, or landmark telemetry are uploaded.
-- **What it downloads:** by default, `HandGestureService.init()` fetches the MediaPipe WASM runtime from `cdn.jsdelivr.net` and the `hand_landmarker.task` model from `storage.googleapis.com`. Like any download, those servers see the visitor's IP address. Pass `{ wasmPath, modelAssetPath }` to `init()` to host both files yourself and make no external requests.
+- **What it downloads:** by default, `HandGestureService.init()` fetches the MediaPipe WASM runtime from `cdn.jsdelivr.net` and the `hand_landmarker.task` model from `storage.googleapis.com`. Like any download, those servers see the visitor's IP address. Pass `{ wasmPath, modelAssetPath }` to `init()` to host them yourself (the whole `node_modules/@mediapipe/tasks-vision/wasm` folder and the model file) and make no external requests.
 - **No usage metrics:** `@mediapipe/tasks-vision` is pinned to `0.10.35` on purpose. From `1.0.0` on, it sends usage and performance metrics to Google and makes you responsible for asking your users for consent.
 - **Turning off the camera:** `HandGestureService.stop()` stops landmark tracking; `VideoComponent.stopCamera()` (called automatically when `VideoComponent` is destroyed, e.g. on route change) stops all `MediaStream` tracks and turns off the webcam indicator light.
 
 ## Limitations
 
 - Tracks a single hand (`numHands: 1`).
+- Tested with a simulated camera in Chromium, Firefox and WebKit (Safari's engine). Not tested yet with a real webcam or on an iPhone.
 - Recognition quality depends on lighting, framing, and webcam resolution; poor lighting or extreme angles reduce accuracy.
 - Requires WebGL. Without it, `error$` emits `NO_WEBGL`.
 - Requires a secure context (`https://` or `http://localhost`) for `navigator.mediaDevices.getUserMedia`.

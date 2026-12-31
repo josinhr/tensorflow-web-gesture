@@ -132,6 +132,15 @@ describe('Standalone components', () => {
     },
   );
 
+  it('VideoComponent mutes the video itself, not only its HTML attribute', () => {
+    const fixture = TestBed.createComponent(VideoComponent);
+    fixture.componentInstance.autoStart = false;
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.videoElement.muted).toBe(true);
+    fixture.destroy();
+  });
+
   it('VideoComponent emits UNSUPPORTED_BROWSER when mediaDevices is absent', async () => {
     const fixture = TestBed.createComponent(VideoComponent);
     fixture.componentInstance.autoStart = false;
