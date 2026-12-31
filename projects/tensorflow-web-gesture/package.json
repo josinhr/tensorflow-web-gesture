@@ -1,0 +1,40 @@
+{
+  "name": "tensorflow-web-gesture",
+  "version": "2.0.0",
+  "description": "Angular library for real-time webcam hand gesture and movement recognition in the browser using MediaPipe HandLandmarker.",
+  "author": "José Hernández Rizo",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/josinhr/tensorflow-web-gesture.git"
+  },
+  "keywords": [
+    "angular",
+    "hand-gestures",
+    "gesture-recognition",
+    "mediapipe",
+    "computer-vision",
+    "webcam",
+    "rxjs",
+    "accessibility"
+  ],
+  "exports": {
+    ".": "./src/public-api.ts"
+  },
+  "files": [
+    "fesm2022",
+    "types",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "@angular/common": ">=20.0.0 <23.0.0",
+    "@angular/core": ">=20.0.0 <23.0.0",
+    "rxjs": "^7.8.0"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "0.10.35",
+    "tslib": "2.9.1"
+  },
+  "sideEffects": false
+}

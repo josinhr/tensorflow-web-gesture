@@ -1,0 +1,20 @@
+# Build & cache
+/dist
+/.angular
+/tmp
+/out-tsc
+/coverage
+/playwright-report
+/test-results
+*.tgz
+
+# Dependencies
+/node_modules
+
+# Environment & IDE
+.DS_Store
+Thumbs.db
+.idea
+.vscode/*
+!.vscode/extensions.json
+*.log
